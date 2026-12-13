@@ -2,6 +2,7 @@ baseURL: https://cassiotbatista.github.io
 languageCode: en-us
 title: Cassio T Batista
 theme: "PaperMod"
+enableEmoji: true
 
 menu:
   main:
