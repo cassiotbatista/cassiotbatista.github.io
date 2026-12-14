@@ -17,7 +17,7 @@ following fashion:</p><pre tabindex=0><code class=language-mermaid data-lang=mer
 
 a[Laptop] &lt;-. SSH .-&gt; b[Raspberry\nPi 4B];
 b &lt;-. UART .-&gt; c[Jetson\nOrin Nano];
-</code></pre><p>In other words:</p><ul><li>My laptop was acting as the external display and keyboard, instead of
+</code></pre><p><img loading=lazy src=/posts/jetson-rpi-uart/mermaid-overview.png></p><p>In other words:</p><ul><li>My laptop was acting as the external display and keyboard, instead of
 connecting physical devices to the Jetson board via DisplayPort or USB ports;</li><li>My Raspberry Pi (with jumper wires) was acting as the USB-to-TTL cable.</li></ul><h2 id=motivation-checking-jetsons-bios>Motivation: Checking Jetson&rsquo;s BIOS<a hidden class=anchor aria-hidden=true href=#motivation-checking-jetsons-bios>#</a></h2><p>I went through all that hassle first to confirm the following:
 Jetson&rsquo;s UEFI firmware version, which is
 shown close to the header in the BIOS setup screen (<code>36.4.7-gcid-*</code>.)
@@ -49,7 +49,7 @@ beginning of the post.</p><pre tabindex=0><code class=language-mermaid data-lang
 r_gnd((GND\nPin 6)) &lt;-. black jumper .-&gt; j_gnd((GND\nPin 7));
 r_tx((TX\nPin 8))   &lt;-. white jumper .-&gt; j_rx((RX\nPin 3));
 r_rx((RX\nPin 10))  &lt;-. grey  jumper .-&gt; j_tx((TX\nPin 4));
-</code></pre><p>Power on the Raspberry Pi first, connect to it through SSH and install
+</code></pre><p><img loading=lazy src=/posts/jetson-rpi-uart/mermaid-pin-conn-layout.png></p><p>Power on the Raspberry Pi first, connect to it through SSH and install
 <a href=https://man.archlinux.org/man/extra/picocom/picocom.1.en><code>picocom</code></a>,
 which will allow us to read serial data from the TX and RX pins. Then power on
 the Jetson and execute the following on the Raspberry Pi:</p><div class=highlight><pre tabindex=0 style=color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none><code class=language-bash data-lang=bash><span style=display:flex><span>sudo picocom -b <span style=color:#ae81ff>115200</span> --flow n /dev/serial0
