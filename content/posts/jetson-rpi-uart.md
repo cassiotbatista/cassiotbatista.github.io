@@ -34,8 +34,6 @@ a[Laptop] <-. SSH .-> b[Raspberry\nPi 4B];
 b <-. UART .-> c[Jetson\nOrin Nano];
 ```
 
-![](mermaid-overview.png)
-
 In other words:
 
 - My laptop was acting as the external display and keyboard, instead of
@@ -113,8 +111,6 @@ r_gnd((GND\nPin 6)) <-. black jumper .-> j_gnd((GND\nPin 7));
 r_tx((TX\nPin 8))   <-. white jumper .-> j_rx((RX\nPin 3));
 r_rx((RX\nPin 10))  <-. grey  jumper .-> j_tx((TX\nPin 4));
 ```
-
-![](mermaid-pin-conn-layout.png)
 
 Power on the Raspberry Pi first, connect to it through SSH and install 
 [`picocom`](https://man.archlinux.org/man/extra/picocom/picocom.1.en),
